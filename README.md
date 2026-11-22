@@ -24,7 +24,7 @@ cd whatshouldieat
  
 2. Create your environment file from the example and fill in the values:
 ```
-cp .env.example .env
+touch .env
 ```
  
 3. Build and start the app and database:

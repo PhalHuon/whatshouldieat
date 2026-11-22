@@ -6,3 +6,4 @@ pandas==2.3.3
 requests==2.32.4
 urllib3==2.5.0
 matplotlib==3.10.6
+ingredient-parser-nlp==2.10.0
