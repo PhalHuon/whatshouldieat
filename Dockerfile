@@ -12,6 +12,7 @@ RUN python -m venv /py && \
 ENV PATH="/py/bin:$PATH"
 ENV PYTHONDONTWRITEBYTECODE=1
 ENV PYTHONUNBUFFERED=1
+RUN /py/bin/python -m nltk.downloader -d /usr/share/nltk_data averaged_perceptron_tagger_eng
 
 USER whatshouldieat-user
 
