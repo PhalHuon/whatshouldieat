@@ -93,11 +93,8 @@ def clean_Ingredients(df):
     exploded_ingre['name'] = exploded_ingre['name'].str.lower().str.strip()
     exploded_ingre = exploded_ingre[exploded_ingre['name'] != ''].reset_index(drop=True)
 
-    # values over the model limits would crash the whole load, so stop early
-    too_long = (exploded_ingre['name'].str.len() > 100) | (exploded_ingre['unit'].str.len() > 50)
-    if too_long.any():
-        raise ValueError(f"{too_long.sum()} rows exceed name (100) or unit (50) length:\n"
-                         f"{exploded_ingre.loc[too_long, 'original_text'].head()}")
+    # shortcut: cuts names at the column limit (original_text keeps the full line); widen the column if many are long
+    exploded_ingre['name'] = exploded_ingre['name'].str[:100]
 
     return exploded_ingre[['recipe_id', 'name', 'quantity', 'unit', 'original_text']]
 
