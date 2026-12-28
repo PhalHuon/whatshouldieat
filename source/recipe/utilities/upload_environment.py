@@ -12,6 +12,10 @@ from recipe.models import Ingredient, Recipe, RecipeIngredient
 BATCH_SIZE = 1000
 
 def load_Recipe(df):
+    """
+    Turns the recipe dataframe into Recipe rows.
+    Returns how many rows it tried to insert.
+    """
     df = df.rename(columns={'id': 'recipe_id'})
     keep_df = df[['recipe_id', 'title', 'instructions']]
 
@@ -29,6 +33,10 @@ def load_Recipe(df):
 
 
 def clean_Ingredients(df):
+    """
+    Turns each recipe's ingredient list into one clean row per line.
+    "2 cups sugar" -> name "sugar", quantity 2.0, unit "cup"
+    """
     df = df.rename(columns={'id': 'recipe_id'})
     exploded_ingre = df.explode('ingredients').dropna(subset=['ingredients'])
     exploded_ingre['ingredients'] = exploded_ingre['ingredients'].str.replace("ADVERTISEMENT", "").str.strip()
@@ -36,6 +44,10 @@ def clean_Ingredients(df):
     exploded_ingre = exploded_ingre.reset_index(drop = True).copy()
 
     def get_ingredient(text):
+        """
+        Turns one ingredient line into (name, quantity, unit).
+        "1 teaspoon salt" -> ("salt", 1.0, "teaspoon")
+        """
         if text is None:
             return "", None, ""
         
@@ -80,6 +92,10 @@ def clean_Ingredients(df):
     }
 
     def tidy_unit(unit):
+        """
+        Turns a unit into its standard form, or blank if not in KEEP.
+        "large cloves" -> "clove"
+        """
         unit = UNITS.get(unit, unit)
         if unit in KEEP:
             return unit
@@ -100,6 +116,10 @@ def clean_Ingredients(df):
 
 
 def load_Ingredients(clean):
+    """
+    Turns unique ingredient names into Ingredient rows.
+    Returns {name: id}.
+    """
     ingredients = [Ingredient(name=n) for n in clean['name'].unique()]
     Ingredient.objects.bulk_create(ingredients, ignore_conflicts=True, batch_size=BATCH_SIZE)
     
@@ -107,6 +127,10 @@ def load_Ingredients(clean):
 
 
 def load_RecipeIngredients(clean, name_to_id):
+    """
+    Turns cleaned lines into RecipeIngredient rows.
+    Returns the number of rows.
+    """
     rows = [
         RecipeIngredient(
             recipe_id=r.recipe_id,

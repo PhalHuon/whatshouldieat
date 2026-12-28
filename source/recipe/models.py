@@ -7,6 +7,11 @@ class Recipe(models.Model):
     recipe_id = models.CharField(max_length=50, primary_key=True)
     title = models.CharField(max_length=250)
     instructions = models.TextField()
+    # estimates filled in by the label_recipes command
+    cuisine = models.CharField(max_length=20, blank=True)
+    total_minutes = models.PositiveIntegerField(blank=True, null=True)
+    effort = models.CharField(max_length=10, blank=True)
+    weather = models.CharField(max_length=10, blank=True)
 
 class RecipeIngredient(models.Model):
     recipe = models.ForeignKey(Recipe, on_delete=models.CASCADE)  # If parent deleted, all child deleted too

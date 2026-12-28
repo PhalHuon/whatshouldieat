@@ -5,7 +5,8 @@ from recipe.models import Ingredient, Recipe, RecipeIngredient
 
 @admin.register(Recipe)
 class RecipeAdmin(admin.ModelAdmin):
-    list_display = ("recipe_id", "title")
+    list_display = ("recipe_id", "title", "cuisine", "total_minutes", "effort", "weather")
+    list_filter = ("cuisine", "effort", "weather")
     search_fields = ("title",)
 
 
