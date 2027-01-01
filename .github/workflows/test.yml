@@ -8,9 +8,8 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - run: touch .env
+      - run: echo "SECRET_KEY=ci-only-not-secret" > .env
       - run: docker compose build app
       - run: docker compose run --rm app python manage.py makemigrations --check --dry-run
       - run: docker compose run --rm app python manage.py migrate
       - run: docker compose run --rm app python manage.py test 
-      
