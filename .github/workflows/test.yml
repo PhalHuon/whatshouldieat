@@ -1,0 +1,16 @@
+name: test
+on:
+  pull_request:
+    branches: [main]
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: touch .env
+      - run: docker compose build app
+      - run: docker compose run --rm app python manage.py makemigrations --check --dry-run
+      - run: docker compose run --rm app python manage.py migrate
+      - run: docker compose run --rm app python manage.py test 
+      

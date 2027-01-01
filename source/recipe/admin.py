@@ -1,6 +1,6 @@
 from django.contrib import admin
 
-from recipe.models import Ingredient, Recipe, RecipeIngredient
+from recipe.models import Ingredient, Recipe, RecipeIngredient, UserChoice
 
 
 @admin.register(Recipe)
@@ -22,3 +22,11 @@ class RecipeIngredientAdmin(admin.ModelAdmin):
     list_select_related = ("recipe", "ingredient")  # avoids one query per row
     raw_id_fields = ("recipe", "ingredient")  # a dropdown of every row would be huge
     search_fields = ("original_text", "ingredient__name")
+
+
+@admin.register(UserChoice)
+class UserChoiceAdmin(admin.ModelAdmin):
+    list_display = ("user", "recipe", "action", "chosen_at", "weather", "leftover")
+    list_select_related = ("user", "recipe")
+    raw_id_fields = ("user", "recipe")
+    list_filter = ("action", "weather", "leftover")
